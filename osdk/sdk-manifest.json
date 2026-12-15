@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hakoniwa-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiHakoniwa",
+  "ontologySha256": "a42d3760331bba82b2a59e51887f0c638b1b7da5cd055be43da781e9637e0259",
+  "ontologyMetadataSha256": "4f71192175d8dc647f32b4eeadf07c44ed2619bbfd6a2bb43fd29c974ffe2b81",
+  "sdkTreeSha256": "36a1e0d0882b8f3d9acd4f2b16493a3a8f921a7054795b4a448e823dd3f0d4c3",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "3dfdd0a4ff85e196e9fc9546d97da00403da4566ad6fcb40a8e59c7a640e4d30"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "86ccc470059ef641cb4f474d627b3f638a9c393e6c42253ef26d4f9a2f109790"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "91bec0416bf43056c35bb851fa1d439c428b160b4fa47a0d744e2a8905fb803c"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceSimulationStep.ts",
+      "sha256": "a3ca6bc10375aa65ce871ab7d364fe9bc236a4bfa510d4e12dda6e5ba18c1fbf"
+    },
+    {
+      "path": "sdk/ontology/actions/connectMitooshiFeed.ts",
+      "sha256": "876bf482cf80f9558cbd77d45457e805728bf2bff3c9928f8b6b82e509f9395c"
+    },
+    {
+      "path": "sdk/ontology/actions/emitFutureDistribution.ts",
+      "sha256": "f18f923fbfabc894ee4ede91176d1247cdd3951fe0e1153be523d5218b4ad772"
+    },
+    {
+      "path": "sdk/ontology/actions/registerIngestSource.ts",
+      "sha256": "c8ab64f8ea4923e0f48fe206c295cb125469aac286980aaa4fdb152a9b6e2df7"
+    },
+    {
+      "path": "sdk/ontology/actions/routeToResilience.ts",
+      "sha256": "adc182c75ce2e0bcdb30ced28f014190e0685e44c27dbb81e0561c29edf3bd37"
+    },
+    {
+      "path": "sdk/ontology/actions/seedLatentPersona.ts",
+      "sha256": "90525d3f36cdc7a076d4a1e30ce770b838cec8c8b7a5700e3f889336853a04ed"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c1593dce9cf0002cde956da37857c3644c4b99f28faf56adc0fb9872fd33bfa6"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "0b781fce0866fa96547c7ce7f00383e953ce8b135d96b33c4ce5c6b39a3c9a1c"
+    },
+    {
+      "path": "sdk/ontology/objects/FutureDistribution.ts",
+      "sha256": "5dee74e2439f229c423c504088a7261fb62dd2d6947ab38891c6c3ffcfa989dc"
+    },
+    {
+      "path": "sdk/ontology/objects/IngestSource.ts",
+      "sha256": "8648b612f60bd6e20d3df846c7d5c13997b6ec8d877ccf7311c139b6b6c9a711"
+    },
+    {
+      "path": "sdk/ontology/objects/LatentPersona.ts",
+      "sha256": "82eab1b07a1bb6b286315eea6e6dcd6cf613269257d877d09b08e47054731e7e"
+    },
+    {
+      "path": "sdk/ontology/objects/MitooshiFeed.ts",
+      "sha256": "adf90e2574486d953656cacccb56509b41cc3d52ea296890f963ac1ba4ea94c4"
+    },
+    {
+      "path": "sdk/ontology/objects/ResilienceSignal.ts",
+      "sha256": "233469eba173b4c8e897dcb247757b6a1ce987f598b39ec5e9d7783086a4fc48"
+    },
+    {
+      "path": "sdk/ontology/objects/SimulationStep.ts",
+      "sha256": "3f6264d2e5a6ba2fbdf09b5ae19ae7ad97ea5be22a899d6adbdf8d172cbc06ba"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

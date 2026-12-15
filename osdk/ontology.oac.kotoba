@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-hakoniwa
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.hakoniwaforwardsimulation.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-hakoniwa")
+  (:iri-base "https://itonami.cloud/ns/hakoniwa-forward-simulation#")
+
+  (class :hakoniwa-forward-simulation/LatentPersona
+    (:extends [:kotoba/Resource])
+    (:implements [:hakoniwa-forward-simulation/DomainGovernedArtifact])
+    (:primary-key :hakoniwa-forward-simulation/entityId)
+    (:required [:hakoniwa-forward-simulation/entityId :hakoniwa-forward-simulation/personaLabel :hakoniwa-forward-simulation/latentTraitVector :hakoniwa-forward-simulation/resilienceScore :hakoniwa-forward-simulation/isSynthetic :hakoniwa-forward-simulation/seedEpoch])
+    (:invariant "Every LatentPersona must have isSynthetic=true; no real-world individual may be modeled.")
+    (:meaning "G1 — No PII"))
+
+  (class :hakoniwa-forward-simulation/SimulationStep
+    (:extends [:kotoba/Resource])
+    (:implements [:hakoniwa-forward-simulation/DomainGovernedArtifact])
+    (:primary-key :hakoniwa-forward-simulation/entityId)
+    (:required [:hakoniwa-forward-simulation/entityId :hakoniwa-forward-simulation/stepIndex :hakoniwa-forward-simulation/seedValue :hakoniwa-forward-simulation/entropyDelta :hakoniwa-forward-simulation/executedAt :hakoniwa-forward-simulation/isTerminal])
+    (:invariant "FutureDistribution must never assert a single point prediction; only distributions over possible futures are permitted.")
+    (:meaning "G2 — Non-teleological"))
+
+  (class :hakoniwa-forward-simulation/FutureDistribution
+    (:extends [:kotoba/Resource])
+    (:implements [:hakoniwa-forward-simulation/DomainGovernedArtifact])
+    (:primary-key :hakoniwa-forward-simulation/entityId)
+    (:required [:hakoniwa-forward-simulation/entityId :hakoniwa-forward-simulation/distributionLabel :hakoniwa-forward-simulation/entropyValue :hakoniwa-forward-simulation/peakProbability :hakoniwa-forward-simulation/generatedAt :hakoniwa-forward-simulation/isRoutedToResilience])
+    (:invariant "ResilienceSignal must be derived exclusively from FutureDistribution routing; no persuasion or steering mechanism may be encoded.")
+    (:meaning "G3 — Steering Unrepresentable"))
+
+  (class :hakoniwa-forward-simulation/ResilienceSignal
+    (:extends [:kotoba/Resource])
+    (:implements [:hakoniwa-forward-simulation/DomainGovernedArtifact])
+    (:primary-key :hakoniwa-forward-simulation/entityId)
+    (:required [:hakoniwa-forward-simulation/entityId :hakoniwa-forward-simulation/signalLabel :hakoniwa-forward-simulation/preparednessLevel :hakoniwa-forward-simulation/confidenceBand :hakoniwa-forward-simulation/emittedAt :hakoniwa-forward-simulation/isActive])
+    (:invariant "Every SimulationStep must carry a deterministic seedValue; no non-deterministic randomness (Math.random) is permitted.")
+    (:meaning "Reproducibility"))
+
+  (class :hakoniwa-forward-simulation/IngestSource
+    (:extends [:kotoba/Resource])
+    (:implements [:hakoniwa-forward-simulation/DomainGovernedArtifact])
+    (:primary-key :hakoniwa-forward-simulation/entityId)
+    (:required [:hakoniwa-forward-simulation/entityId :hakoniwa-forward-simulation/sourceLabel :hakoniwa-forward-simulation/sourceUri :hakoniwa-forward-simulation/recordCount :hakoniwa-forward-simulation/lastSyncedAt :hakoniwa-forward-simulation/isLeakFree])
+    (:invariant "Every IngestSource must have isLeakFree=true before any persona seeding from that source is allowed.")
+    (:meaning "Data Provenance"))
+
+  (class :hakoniwa-forward-simulation/MitooshiFeed
+    (:extends [:kotoba/Resource])
+    (:implements [:hakoniwa-forward-simulation/DomainGovernedArtifact])
+    (:primary-key :hakoniwa-forward-simulation/entityId)
+    (:required [:hakoniwa-forward-simulation/entityId :hakoniwa-forward-simulation/feedLabel :hakoniwa-forward-simulation/scoringMode :hakoniwa-forward-simulation/feedVersion :hakoniwa-forward-simulation/lastReceivedAt :hakoniwa-forward-simulation/isConnected])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A feed from the mitooshi observatory that consumes distributions produced by hakoniwa for proper-scoring loops."))
+
+  (relation :hakoniwa-forward-simulation/personaParticipatesInStep
+    (:from :hakoniwa-forward-simulation/LatentPersona)
+    (:to :hakoniwa-forward-simulation/SimulationStep)
+    (:foreign-key :hakoniwa-forward-simulation/entityId))
+
+  (relation :hakoniwa-forward-simulation/stepProducesDistribution
+    (:from :hakoniwa-forward-simulation/SimulationStep)
+    (:to :hakoniwa-forward-simulation/FutureDistribution)
+    (:foreign-key :hakoniwa-forward-simulation/entityId))
+
+  (relation :hakoniwa-forward-simulation/distributionRoutedToSignal
+    (:from :hakoniwa-forward-simulation/FutureDistribution)
+    (:to :hakoniwa-forward-simulation/ResilienceSignal)
+    (:foreign-key :hakoniwa-forward-simulation/entityId))
+
+  (relation :hakoniwa-forward-simulation/sourceFeedsPersona
+    (:from :hakoniwa-forward-simulation/IngestSource)
+    (:to :hakoniwa-forward-simulation/LatentPersona)
+    (:foreign-key :hakoniwa-forward-simulation/entityId))
+
+  (relation :hakoniwa-forward-simulation/distributionFedToMitooshi
+    (:from :hakoniwa-forward-simulation/FutureDistribution)
+    (:to :hakoniwa-forward-simulation/MitooshiFeed)
+    (:foreign-key :hakoniwa-forward-simulation/entityId))
+
+  (action :hakoniwa-forward-simulation/seed-latent-persona
+    (:target :hakoniwa-forward-simulation/LatentPersona)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new fictional latent persona within the contained miniature world using a deterministic seed."))
+
+  (action :hakoniwa-forward-simulation/advance-simulation-step
+    (:target :hakoniwa-forward-simulation/SimulationStep)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes one discrete forward-simulation step, transitioning persona states and computing entropy delta."))
+
+  (action :hakoniwa-forward-simulation/emit-future-distribution
+    (:target :hakoniwa-forward-simulation/FutureDistribution)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generates a distribution over possible futures from the current simulation state; never asserts a point prediction."))
+
+  (action :hakoniwa-forward-simulation/route-to-resilience
+    (:target :hakoniwa-forward-simulation/ResilienceSignal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Routes a future distribution to the resilience and preparedness pipeline, producing a resilience signal."))
+
+  (action :hakoniwa-forward-simulation/register-ingest-source
+    (:target :hakoniwa-forward-simulation/IngestSource)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new data source for ingestion into the miniature world, verifying leak-free status."))
+
+  (action :hakoniwa-forward-simulation/connect-mitooshi-feed
+    (:target :hakoniwa-forward-simulation/MitooshiFeed)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Establishes a connection between a future distribution and the mitooshi proper-scoring loop."))
+
+)
