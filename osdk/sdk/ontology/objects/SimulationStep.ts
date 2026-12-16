@@ -3,6 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { LatentPersona } from './LatentPersona.js';
 import type { FutureDistribution } from './FutureDistribution.js';
+import type { IngestSource } from './IngestSource.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,6 +19,7 @@ import type {
 
 export namespace SimulationStep {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -26,17 +28,25 @@ export namespace SimulationStep {
     | 'executionMode'
     | 'governanceStatus'
     | 'isTerminal'
-    | 'seedValue'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'stepIndex'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly emittedDistributions: FutureDistribution.ObjectSet;
+    readonly ingestSources: $SingleLinkAccessor<IngestSource>;
     readonly participatingPersonas: $SingleLinkAccessor<LatentPersona>;
-    readonly producedDistributions: FutureDistribution.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,9 +98,15 @@ export namespace SimulationStep {
     /**
      *   property status: active
      *
-     *   display name: 'SeedValue'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly seedValue: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +155,7 @@ export interface SimulationStep extends $ObjectTypeDefinition {
     strictProps: SimulationStep.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SimulationStep';
-    description: 'A single discrete forward-simulation step within the miniature world, producing state transitions and distribution snapshots.';
+    description: 'A single discrete time-step in the forward-simulation run, capturing state transitions across all active personas.';
     displayName: 'Simulation Step';
     icon: {
       type: 'blueprint';
@@ -148,19 +164,26 @@ export interface SimulationStep extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      emittedDistributions: $ObjectMetadata.Link<FutureDistribution, true>;
+      ingestSources: $ObjectMetadata.Link<IngestSource, false>;
       participatingPersonas: $ObjectMetadata.Link<LatentPersona, false>;
-      producedDistributions: $ObjectMetadata.Link<FutureDistribution, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,9 +235,15 @@ export interface SimulationStep extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SeedValue'
+       *   display name: 'OntologyVerificationState'
        */
-      seedValue: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

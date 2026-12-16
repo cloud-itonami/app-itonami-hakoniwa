@@ -2,7 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SimulationStep } from './SimulationStep.js';
-import type { IngestSource } from './IngestSource.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +19,34 @@ import type {
 
 export namespace LatentPersona {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isSynthetic'
-    | 'latentTraitVector'
-    | 'personaLabel'
-    | 'resilienceScore'
-    | 'seedEpoch'
+    | 'latentDisposition'
+    | 'ontologyVerificationState'
+    | 'personaSeed'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly ingestingSource: $SingleLinkAccessor<IngestSource>;
-    readonly participatingSteps: SimulationStep.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly simulatedSteps: SimulationStep.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +86,33 @@ export namespace LatentPersona {
     /**
      *   property status: active
      *
-     *   display name: 'LatentTraitVector'
+     *   display name: 'LatentDisposition'
      */
-    readonly latentTraitVector: $PropType['string'] | undefined;
+    readonly latentDisposition: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PersonaLabel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly personaLabel: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResilienceScore'
+     *   display name: 'PersonaSeed'
      */
-    readonly resilienceScore: $PropType['double'] | undefined;
+    readonly personaSeed: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeedEpoch'
+     *   display name: 'RegisteredAt'
      */
-    readonly seedEpoch: $PropType['timestamp'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,8 +155,8 @@ export interface LatentPersona extends $ObjectTypeDefinition {
     strictProps: LatentPersona.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LatentPersona';
-    description: 'A fictional persona used exclusively for forward-simulation; carries no PII and exists only within the contained box.';
-    displayName: 'Fictional Latent Persona';
+    description: 'A fictional synthetic persona used exclusively for forward-simulation; contains no PII and exists solely within the hakoniwa sandbox.';
+    displayName: 'Latent Persona';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +164,26 @@ export interface LatentPersona extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ingestingSource: $ObjectMetadata.Link<IngestSource, false>;
-      participatingSteps: $ObjectMetadata.Link<SimulationStep, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      simulatedSteps: $ObjectMetadata.Link<SimulationStep, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +223,33 @@ export interface LatentPersona extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LatentTraitVector'
+       *   display name: 'LatentDisposition'
        */
-      latentTraitVector: $PropertyDef<'string', 'nullable', 'single'>;
+      latentDisposition: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PersonaLabel'
+       *   display name: 'OntologyVerificationState'
        */
-      personaLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResilienceScore'
+       *   display name: 'PersonaSeed'
        */
-      resilienceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      personaSeed: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeedEpoch'
+       *   display name: 'RegisteredAt'
        */
-      seedEpoch: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

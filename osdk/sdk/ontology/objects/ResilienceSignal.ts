@@ -17,30 +17,32 @@ import type {
 
 export namespace ResilienceSignal {
   export type PropertyKeys =
-    | 'confidenceBand'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'emittedAt'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'preparednessLevel'
-    | 'signalLabel'
+    | 'ontologyVerificationState'
+    | 'preparednessScore'
+    | 'repositoryAnchorId'
+    | 'requiresEscalation'
+    | 'routedAt'
+    | 'signalSeverity'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly routingDistribution: $SingleLinkAccessor<FutureDistribution>;
+    readonly sourceDistribution: $SingleLinkAccessor<FutureDistribution>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceBand'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidenceBand: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,12 +55,6 @@ export namespace ResilienceSignal {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EmittedAt'
-     */
-    readonly emittedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +76,39 @@ export namespace ResilienceSignal {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PreparednessLevel'
+     *   display name: 'PreparednessScore'
      */
-    readonly preparednessLevel: $PropType['integer'] | undefined;
+    readonly preparednessScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignalLabel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly signalLabel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequiresEscalation'
+     */
+    readonly requiresEscalation: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RoutedAt'
+     */
+    readonly routedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SignalSeverity'
+     */
+    readonly signalSeverity: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface ResilienceSignal extends $ObjectTypeDefinition {
     strictProps: ResilienceSignal.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ResilienceSignal';
-    description: 'A signal derived from future distributions and routed to preparedness decision-making; steering is unrepresentable by design.';
+    description: 'A preparedness signal derived from future distributions, routed to resilience and mitigation planning rather than persuasion or steering.';
     displayName: 'Resilience Signal';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface ResilienceSignal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      routingDistribution: $ObjectMetadata.Link<FutureDistribution, false>;
+      sourceDistribution: $ObjectMetadata.Link<FutureDistribution, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +175,9 @@ export interface ResilienceSignal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceBand'
+       *   display name: 'CanonicalTargetId'
        */
-      confidenceBand: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,12 +190,6 @@ export interface ResilienceSignal extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EmittedAt'
-       */
-      emittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +211,39 @@ export interface ResilienceSignal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PreparednessLevel'
+       *   display name: 'PreparednessScore'
        */
-      preparednessLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      preparednessScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignalLabel'
+       *   display name: 'RepositoryAnchorId'
        */
-      signalLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequiresEscalation'
+       */
+      requiresEscalation: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RoutedAt'
+       */
+      routedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SignalSeverity'
+       */
+      signalSeverity: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

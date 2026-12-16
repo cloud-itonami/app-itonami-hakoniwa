@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerIngestSource {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,32 +47,38 @@ export namespace registerIngestSource {
       nullable: false;
       type: 'string';
     };
-    isLeakFree: {
-      displayName: 'IsLeakFree';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    lastSyncedAt: {
-      displayName: 'LastSyncedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    recordCount: {
-      displayName: 'RecordCount';
+    ingestDepth: {
+      displayName: 'IngestDepth';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    sourceLabel: {
-      displayName: 'SourceLabel';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    sourceUri: {
-      displayName: 'SourceUri';
+    registeredAt: {
+      displayName: 'RegisteredAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceType: {
+      displayName: 'SourceType';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,9 +98,11 @@ export namespace registerIngestSource {
   };
 
   /**
-   * Registers a new data source for ingestion into the miniature world, verifying leak-free status.
+   * Registers a new data source (seed scenario, external feed, or synthetic) for ingestion into the simulation world.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +113,17 @@ export namespace registerIngestSource {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isLeakFree?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ingestDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly lastSyncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly recordCount: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceLabel: ActionParam.PrimitiveType<'string'>;
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly sourceUri: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceType: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace registerIngestSource {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new data source for ingestion into the miniature world, verifying leak-free status.
+     * Registers a new data source (seed scenario, external feed, or synthetic) for ingestion into the simulation world.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerIngestSource.Params,
@@ -132,29 +148,31 @@ export namespace registerIngestSource {
 }
 
 /**
- * Registers a new data source for ingestion into the miniature world, verifying leak-free status.
+ * Registers a new data source (seed scenario, external feed, or synthetic) for ingestion into the simulation world.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isLeakFree]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncedAt]
- * @param {ActionParam.PrimitiveType<"integer">} recordCount
- * @param {ActionParam.PrimitiveType<"string">} sourceLabel
- * @param {ActionParam.PrimitiveType<"string">} sourceUri
+ * @param {ActionParam.PrimitiveType<"integer">} ingestDepth
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceType
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerIngestSource extends ActionDefinition<registerIngestSource.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerIngestSource';
-    description: 'Registers a new data source for ingestion into the miniature world, verifying leak-free status.';
+    description: 'Registers a new data source (seed scenario, external feed, or synthetic) for ingestion into the simulation world.';
     displayName: 'Register Ingest Source';
     modifiedEntities: {
       IngestSource: {

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace seedLatentPersona {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -44,32 +50,38 @@ export namespace seedLatentPersona {
     isSynthetic: {
       displayName: 'IsSynthetic';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    latentTraitVector: {
-      displayName: 'LatentTraitVector';
+    latentDisposition: {
+      displayName: 'LatentDisposition';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    personaLabel: {
-      displayName: 'PersonaLabel';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    resilienceScore: {
-      displayName: 'ResilienceScore';
+    personaSeed: {
+      displayName: 'PersonaSeed';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'integer';
     };
-    seedEpoch: {
-      displayName: 'SeedEpoch';
+    registeredAt: {
+      displayName: 'RegisteredAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +98,11 @@ export namespace seedLatentPersona {
   };
 
   /**
-   * Creates a new fictional latent persona within the contained miniature world using a deterministic seed.
+   * Registers a new fictional latent persona into the hakoniwa simulation world using a deterministic seed. No PII is accepted or stored.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +113,17 @@ export namespace seedLatentPersona {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSynthetic?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isSynthetic: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly latentTraitVector: ActionParam.PrimitiveType<'string'>;
+    readonly latentDisposition: ActionParam.PrimitiveType<'string'>;
 
-    readonly personaLabel: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly resilienceScore: ActionParam.PrimitiveType<'double'>;
+    readonly personaSeed: ActionParam.PrimitiveType<'integer'>;
 
-    readonly seedEpoch?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace seedLatentPersona {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new fictional latent persona within the contained miniature world using a deterministic seed.
+     * Registers a new fictional latent persona into the hakoniwa simulation world using a deterministic seed. No PII is accepted or stored.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: seedLatentPersona.Params,
@@ -132,29 +148,31 @@ export namespace seedLatentPersona {
 }
 
 /**
- * Creates a new fictional latent persona within the contained miniature world using a deterministic seed.
+ * Registers a new fictional latent persona into the hakoniwa simulation world using a deterministic seed. No PII is accepted or stored.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isSynthetic]
- * @param {ActionParam.PrimitiveType<"string">} latentTraitVector
- * @param {ActionParam.PrimitiveType<"string">} personaLabel
- * @param {ActionParam.PrimitiveType<"double">} resilienceScore
- * @param {ActionParam.PrimitiveType<"timestamp">} [seedEpoch]
+ * @param {ActionParam.PrimitiveType<"boolean">} isSynthetic
+ * @param {ActionParam.PrimitiveType<"string">} latentDisposition
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} personaSeed
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface seedLatentPersona extends ActionDefinition<seedLatentPersona.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'seedLatentPersona';
-    description: 'Creates a new fictional latent persona within the contained miniature world using a deterministic seed.';
+    description: 'Registers a new fictional latent persona into the hakoniwa simulation world using a deterministic seed. No PII is accepted or stored.';
     displayName: 'Seed Latent Persona';
     modifiedEntities: {
       LatentPersona: {
