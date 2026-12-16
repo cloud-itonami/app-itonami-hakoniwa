@@ -19,26 +19,34 @@ import type {
 
 export namespace FutureDistribution {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'distributionLabel'
+    | 'distributionEntropy'
     | 'egressPermitted'
+    | 'emittedAt'
     | 'entityId'
-    | 'entropyValue'
     | 'executionMode'
-    | 'generatedAt'
     | 'governanceStatus'
-    | 'isRoutedToResilience'
+    | 'isEgressPermitted'
+    | 'ontologyVerificationState'
     | 'peakProbability'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly fedDistributions: MitooshiFeed.ObjectSet;
-    readonly producingStep: $SingleLinkAccessor<SimulationStep>;
+    readonly originatingStep: $SingleLinkAccessor<SimulationStep>;
     readonly routedSignals: ResilienceSignal.ObjectSet;
+    readonly scoringFeed: $SingleLinkAccessor<MitooshiFeed>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,9 +56,9 @@ export namespace FutureDistribution {
     /**
      *   property status: active
      *
-     *   display name: 'DistributionLabel'
+     *   display name: 'DistributionEntropy'
      */
-    readonly distributionLabel: $PropType['string'] | undefined;
+    readonly distributionEntropy: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -60,15 +68,15 @@ export namespace FutureDistribution {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EmittedAt'
      */
-    readonly entityId: $PropType['string'];
+    readonly emittedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EntropyValue'
+     *   display name: 'EntityId'
      */
-    readonly entropyValue: $PropType['double'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -78,27 +86,33 @@ export namespace FutureDistribution {
     /**
      *   property status: active
      *
-     *   display name: 'GeneratedAt'
-     */
-    readonly generatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsRoutedToResilience'
+     *   display name: 'IsEgressPermitted'
      */
-    readonly isRoutedToResilience: $PropType['boolean'] | undefined;
+    readonly isEgressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PeakProbability'
      */
     readonly peakProbability: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +155,7 @@ export interface FutureDistribution extends $ObjectTypeDefinition {
     strictProps: FutureDistribution.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FutureDistribution';
-    description: 'A distribution over possible futures produced by the simulation; never asserts a single point prediction.';
+    description: 'A probability distribution over possible future states, never a point prediction; embodies the 非終末論 (non-eschatological) principle.';
     displayName: 'Future Distribution';
     icon: {
       type: 'blueprint';
@@ -150,20 +164,26 @@ export interface FutureDistribution extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      fedDistributions: $ObjectMetadata.Link<MitooshiFeed, true>;
-      producingStep: $ObjectMetadata.Link<SimulationStep, false>;
+      originatingStep: $ObjectMetadata.Link<SimulationStep, false>;
       routedSignals: $ObjectMetadata.Link<ResilienceSignal, true>;
+      scoringFeed: $ObjectMetadata.Link<MitooshiFeed, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,9 +193,9 @@ export interface FutureDistribution extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DistributionLabel'
+       *   display name: 'DistributionEntropy'
        */
-      distributionLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      distributionEntropy: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,15 +205,15 @@ export interface FutureDistribution extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EmittedAt'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      emittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntropyValue'
+       *   display name: 'EntityId'
        */
-      entropyValue: $PropertyDef<'double', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,27 +223,33 @@ export interface FutureDistribution extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GeneratedAt'
-       */
-      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsRoutedToResilience'
+       *   display name: 'IsEgressPermitted'
        */
-      isRoutedToResilience: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEgressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PeakProbability'
        */
       peakProbability: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

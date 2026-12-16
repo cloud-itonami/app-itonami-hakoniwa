@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace connectMitooshiFeed {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,17 +41,11 @@ export namespace connectMitooshiFeed {
       nullable: false;
       type: 'string';
     };
-    feedLabel: {
-      displayName: 'FeedLabel';
+    feedUri: {
+      displayName: 'FeedUri';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    feedVersion: {
-      displayName: 'FeedVersion';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -53,23 +53,35 @@ export namespace connectMitooshiFeed {
       nullable: false;
       type: 'string';
     };
-    isConnected: {
-      displayName: 'IsConnected';
+    isLeakFree: {
+      displayName: 'IsLeakFree';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    lastReceivedAt: {
-      displayName: 'LastReceivedAt';
+    lastSyncedAt: {
+      displayName: 'LastSyncedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    scoringMode: {
-      displayName: 'ScoringMode';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    scoringWindowDays: {
+      displayName: 'ScoringWindowDays';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +98,11 @@ export namespace connectMitooshiFeed {
   };
 
   /**
-   * Establishes a connection between a future distribution and the mitooshi proper-scoring loop.
+   * Establishes a connection to a mitooshi feed for proper-scoring loop integration, verifying leak-free status.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -97,17 +111,19 @@ export namespace connectMitooshiFeed {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly feedLabel: ActionParam.PrimitiveType<'string'>;
-
-    readonly feedVersion: ActionParam.PrimitiveType<'integer'>;
+    readonly feedUri: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isConnected?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isLeakFree: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastReceivedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastSyncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly scoringMode: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly scoringWindowDays: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace connectMitooshiFeed {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Establishes a connection between a future distribution and the mitooshi proper-scoring loop.
+     * Establishes a connection to a mitooshi feed for proper-scoring loop integration, verifying leak-free status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: connectMitooshiFeed.Params,
@@ -132,29 +148,31 @@ export namespace connectMitooshiFeed {
 }
 
 /**
- * Establishes a connection between a future distribution and the mitooshi proper-scoring loop.
+ * Establishes a connection to a mitooshi feed for proper-scoring loop integration, verifying leak-free status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} feedLabel
- * @param {ActionParam.PrimitiveType<"integer">} feedVersion
+ * @param {ActionParam.PrimitiveType<"string">} feedUri
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isConnected]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastReceivedAt]
- * @param {ActionParam.PrimitiveType<"string">} scoringMode
+ * @param {ActionParam.PrimitiveType<"boolean">} isLeakFree
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} scoringWindowDays
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface connectMitooshiFeed extends ActionDefinition<connectMitooshiFeed.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'connectMitooshiFeed';
-    description: 'Establishes a connection between a future distribution and the mitooshi proper-scoring loop.';
+    description: 'Establishes a connection to a mitooshi feed for proper-scoring loop integration, verifying leak-free status.';
     displayName: 'Connect Mitooshi Feed';
     modifiedEntities: {
       MitooshiFeed: {

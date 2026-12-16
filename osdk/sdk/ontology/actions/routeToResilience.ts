@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace routeToResilience {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    confidenceBand: {
-      displayName: 'ConfidenceBand';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -28,12 +28,6 @@ export namespace routeToResilience {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    emittedAt: {
-      displayName: 'EmittedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
     };
     entityId: {
       displayName: 'EntityId';
@@ -53,20 +47,38 @@ export namespace routeToResilience {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    preparednessLevel: {
-      displayName: 'PreparednessLevel';
+    preparednessScore: {
+      displayName: 'PreparednessScore';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
     };
-    signalLabel: {
-      displayName: 'SignalLabel';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    requiresEscalation: {
+      displayName: 'RequiresEscalation';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    routedAt: {
+      displayName: 'RoutedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    signalSeverity: {
+      displayName: 'SignalSeverity';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,16 +98,14 @@ export namespace routeToResilience {
   };
 
   /**
-   * Routes a future distribution to the resilience and preparedness pipeline, producing a resilience signal.
+   * Routes an emitted future distribution to the resilience and preparedness pipeline, generating a signal for mitigation planning.
    */
   export interface Params {
-    readonly confidenceBand: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly emittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -103,11 +113,17 @@ export namespace routeToResilience {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly preparednessLevel: ActionParam.PrimitiveType<'integer'>;
+    readonly preparednessScore: ActionParam.PrimitiveType<'double'>;
 
-    readonly signalLabel: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly requiresEscalation: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly routedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly signalSeverity: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace routeToResilience {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Routes a future distribution to the resilience and preparedness pipeline, producing a resilience signal.
+     * Routes an emitted future distribution to the resilience and preparedness pipeline, generating a signal for mitigation planning.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: routeToResilience.Params,
@@ -132,29 +148,31 @@ export namespace routeToResilience {
 }
 
 /**
- * Routes a future distribution to the resilience and preparedness pipeline, producing a resilience signal.
+ * Routes an emitted future distribution to the resilience and preparedness pipeline, generating a signal for mitigation planning.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} confidenceBand
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} [emittedAt]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"integer">} preparednessLevel
- * @param {ActionParam.PrimitiveType<"string">} signalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} preparednessScore
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} requiresEscalation
+ * @param {ActionParam.PrimitiveType<"timestamp">} [routedAt]
+ * @param {ActionParam.PrimitiveType<"string">} signalSeverity
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface routeToResilience extends ActionDefinition<routeToResilience.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'routeToResilience';
-    description: 'Routes a future distribution to the resilience and preparedness pipeline, producing a resilience signal.';
+    description: 'Routes an emitted future distribution to the resilience and preparedness pipeline, generating a signal for mitigation planning.';
     displayName: 'Route to Resilience';
     modifiedEntities: {
       ResilienceSignal: {

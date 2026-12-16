@@ -13,9 +13,11 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   FutureDistribution,
+  RepositoryAnchor,
   IngestSource,
   LatentPersona,
   MitooshiFeed,
+  SekaiShushuDomain,
   ResilienceSignal,
   SimulationStep,
 } from './ontology/objects.js';

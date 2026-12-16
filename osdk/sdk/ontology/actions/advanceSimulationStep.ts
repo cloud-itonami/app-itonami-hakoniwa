@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace advanceSimulationStep {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -56,14 +62,20 @@ export namespace advanceSimulationStep {
     isTerminal: {
       displayName: 'IsTerminal';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    seedValue: {
-      displayName: 'SeedValue';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     stepIndex: {
       displayName: 'StepIndex';
@@ -86,9 +98,11 @@ export namespace advanceSimulationStep {
   };
 
   /**
-   * Executes one discrete forward-simulation step, transitioning persona states and computing entropy delta.
+   * Computes the next discrete time-step in the forward-simulation run, advancing all active personas and recording entropy delta.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -103,9 +117,11 @@ export namespace advanceSimulationStep {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isTerminal?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isTerminal: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly seedValue: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly stepIndex: ActionParam.PrimitiveType<'integer'>;
 
@@ -117,7 +133,7 @@ export namespace advanceSimulationStep {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Executes one discrete forward-simulation step, transitioning persona states and computing entropy delta.
+     * Computes the next discrete time-step in the forward-simulation run, advancing all active personas and recording entropy delta.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: advanceSimulationStep.Params,
@@ -132,12 +148,13 @@ export namespace advanceSimulationStep {
 }
 
 /**
- * Executes one discrete forward-simulation step, transitioning persona states and computing entropy delta.
+ * Computes the next discrete time-step in the forward-simulation run, advancing all active personas and recording entropy delta.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -145,8 +162,9 @@ export namespace advanceSimulationStep {
  * @param {ActionParam.PrimitiveType<"timestamp">} [executedAt]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isTerminal]
- * @param {ActionParam.PrimitiveType<"integer">} seedValue
+ * @param {ActionParam.PrimitiveType<"boolean">} isTerminal
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} stepIndex
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +172,7 @@ export namespace advanceSimulationStep {
 export interface advanceSimulationStep extends ActionDefinition<advanceSimulationStep.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'advanceSimulationStep';
-    description: 'Executes one discrete forward-simulation step, transitioning persona states and computing entropy delta.';
+    description: 'Computes the next discrete time-step in the forward-simulation run, advancing all active personas and recording entropy delta.';
     displayName: 'Advance Simulation Step';
     modifiedEntities: {
       SimulationStep: {

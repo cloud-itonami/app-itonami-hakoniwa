@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LatentPersona } from './LatentPersona.js';
+import type { SimulationStep } from './SimulationStep.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,32 @@ import type {
 
 export namespace IngestSource {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isLeakFree'
-    | 'lastSyncedAt'
-    | 'recordCount'
-    | 'sourceLabel'
-    | 'sourceUri'
+    | 'ingestDepth'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
+    | 'sourceType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly ingestedPersonas: LatentPersona.ObjectSet;
+    readonly fedSteps: SimulationStep.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +76,39 @@ export namespace IngestSource {
     /**
      *   property status: active
      *
-     *   display name: 'IsLeakFree'
+     *   display name: 'IngestDepth'
      */
-    readonly isLeakFree: $PropType['boolean'] | undefined;
+    readonly ingestDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastSyncedAt'
+     *   display name: 'IsActive'
      */
-    readonly lastSyncedAt: $PropType['timestamp'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recordCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceLabel'
+     *   display name: 'RegisteredAt'
      */
-    readonly sourceLabel: $PropType['string'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceUri'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceUri: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceType'
+     */
+    readonly sourceType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface IngestSource extends $ObjectTypeDefinition {
     strictProps: IngestSource.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IngestSource';
-    description: 'A data source registered for ingestion into the miniature world, such as Wikidata entity fixtures.';
+    description: 'A registered data source for the hakoniwa simulation world, including seed scenarios and external observation feeds.';
     displayName: 'Ingest Source';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,24 @@ export interface IngestSource extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ingestedPersonas: $ObjectMetadata.Link<LatentPersona, true>;
+      fedSteps: $ObjectMetadata.Link<SimulationStep, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +211,39 @@ export interface IngestSource extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsLeakFree'
+       *   display name: 'IngestDepth'
        */
-      isLeakFree: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ingestDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastSyncedAt'
+       *   display name: 'IsActive'
        */
-      lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordCount'
+       *   display name: 'OntologyVerificationState'
        */
-      recordCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceLabel'
+       *   display name: 'RegisteredAt'
        */
-      sourceLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUri'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceUri: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceType'
+       */
+      sourceType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

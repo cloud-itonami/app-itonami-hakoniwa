@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,74 +34,117 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-hakoniwa under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objLatentPersona = defineObject({
   apiName: "LatentPersona",
-  displayName: "Fictional Latent Persona",
-  pluralDisplayName: "Fictional Latent Personas",
-  description: "A fictional persona used exclusively for forward-simulation; carries no PII and exists only within the contained box.",
+  displayName: "Latent Persona",
+  pluralDisplayName: "Latent Personas",
+  description: "A fictional synthetic persona used exclusively for forward-simulation; contains no PII and exists solely within the hakoniwa sandbox.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    personaLabel: str(),
-    latentTraitVector: str(),
-    resilienceScore: dbl(),
+    personaSeed: int(),
+    latentDisposition: str(),
     isSynthetic: bool(),
-    seedEpoch: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,21 +154,23 @@ export const objSimulationStep = defineObject({
   apiName: "SimulationStep",
   displayName: "Simulation Step",
   pluralDisplayName: "Simulation Steps",
-  description: "A single discrete forward-simulation step within the miniature world, producing state transitions and distribution snapshots.",
+  description: "A single discrete time-step in the forward-simulation run, capturing state transitions across all active personas.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     stepIndex: int(),
-    seedValue: int(),
     entropyDelta: dbl(),
-    executedAt: ts(),
     isTerminal: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    executedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,21 +180,23 @@ export const objFutureDistribution = defineObject({
   apiName: "FutureDistribution",
   displayName: "Future Distribution",
   pluralDisplayName: "Future Distributions",
-  description: "A distribution over possible futures produced by the simulation; never asserts a single point prediction.",
+  description: "A probability distribution over possible future states, never a point prediction; embodies the 非終末論 (non-eschatological) principle.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    distributionLabel: str(),
-    entropyValue: dbl(),
+    distributionEntropy: dbl(),
     peakProbability: dbl(),
-    generatedAt: ts(),
-    isRoutedToResilience: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isEgressPermitted: bool(),
+    emittedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,45 +206,23 @@ export const objResilienceSignal = defineObject({
   apiName: "ResilienceSignal",
   displayName: "Resilience Signal",
   pluralDisplayName: "Resilience Signals",
-  description: "A signal derived from future distributions and routed to preparedness decision-making; steering is unrepresentable by design.",
+  description: "A preparedness signal derived from future distributions, routed to resilience and mitigation planning rather than persuasion or steering.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    signalLabel: str(),
-    preparednessLevel: int(),
-    confidenceBand: dbl(),
-    emittedAt: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objIngestSource = defineObject({
-  apiName: "IngestSource",
-  displayName: "Ingest Source",
-  pluralDisplayName: "Ingest Sources",
-  description: "A data source registered for ingestion into the miniature world, such as Wikidata entity fixtures.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    sourceLabel: str(),
-    sourceUri: str(),
-    recordCount: int(),
-    lastSyncedAt: ts(),
-    isLeakFree: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    signalSeverity: str(),
+    preparednessScore: dbl(),
+    requiresEscalation: bool(),
+    routedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,34 +232,62 @@ export const objMitooshiFeed = defineObject({
   apiName: "MitooshiFeed",
   displayName: "Mitooshi Feed",
   pluralDisplayName: "Mitooshi Feeds",
-  description: "A feed from the mitooshi observatory that consumes distributions produced by hakoniwa for proper-scoring loops.",
+  description: "An ingest feed providing proper-scoring loop data from the mitooshi system, supplying ground-truth distributions for hakoniwa to score against.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    feedLabel: str(),
-    scoringMode: str(),
-    feedVersion: int(),
-    lastReceivedAt: ts(),
-    isConnected: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    feedUri: str(),
+    scoringWindowDays: int(),
+    isLeakFree: bool(),
+    lastSyncedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkPersonaParticipatesInStep = defineLink({
-  apiName: "personaParticipatesInStep",
+export const objIngestSource = defineObject({
+  apiName: "IngestSource",
+  displayName: "Ingest Source",
+  pluralDisplayName: "Ingest Sources",
+  description: "A registered data source for the hakoniwa simulation world, including seed scenarios and external observation feeds.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    sourceType: str(),
+    ingestDepth: int(),
+    isActive: bool(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkPersonaSimulatedInStep = defineLink({
+  apiName: "personaSimulatedInStep",
   one: {
     object: objLatentPersona,
     metadata: {
-      apiName: "participatingSteps",
-      displayName: "participatingSteps",
-      pluralDisplayName: "participatingSteps",
+      apiName: "simulatedSteps",
+      displayName: "simulatedSteps",
+      pluralDisplayName: "simulatedSteps",
       visibility: "NORMAL",
     },
   },
@@ -247,31 +303,31 @@ export const linkPersonaParticipatesInStep = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkStepProducesDistribution = defineLink({
-  apiName: "stepProducesDistribution",
+export const linkStepEmitsDistribution = defineLink({
+  apiName: "stepEmitsDistribution",
   one: {
     object: objSimulationStep,
     metadata: {
-      apiName: "producedDistributions",
-      displayName: "producedDistributions",
-      pluralDisplayName: "producedDistributions",
+      apiName: "emittedDistributions",
+      displayName: "emittedDistributions",
+      pluralDisplayName: "emittedDistributions",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objFutureDistribution,
     metadata: {
-      apiName: "producingStep",
-      displayName: "producingStep",
-      pluralDisplayName: "producingStep",
+      apiName: "originatingStep",
+      displayName: "originatingStep",
+      pluralDisplayName: "originatingStep",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDistributionRoutedToSignal = defineLink({
-  apiName: "distributionRoutedToSignal",
+export const linkDistributionRoutedToResilience = defineLink({
+  apiName: "distributionRoutedToResilience",
   one: {
     object: objFutureDistribution,
     metadata: {
@@ -284,72 +340,118 @@ export const linkDistributionRoutedToSignal = defineLink({
   toMany: {
     object: objResilienceSignal,
     metadata: {
-      apiName: "routingDistribution",
-      displayName: "routingDistribution",
-      pluralDisplayName: "routingDistribution",
+      apiName: "sourceDistribution",
+      displayName: "sourceDistribution",
+      pluralDisplayName: "sourceDistribution",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSourceFeedsPersona = defineLink({
-  apiName: "sourceFeedsPersona",
+export const linkMitooshiFeedScoresDistribution = defineLink({
+  apiName: "mitooshiFeedScoresDistribution",
+  one: {
+    object: objMitooshiFeed,
+    metadata: {
+      apiName: "scoredDistributions",
+      displayName: "scoredDistributions",
+      pluralDisplayName: "scoredDistributions",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFutureDistribution,
+    metadata: {
+      apiName: "scoringFeed",
+      displayName: "scoringFeed",
+      pluralDisplayName: "scoringFeed",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkIngestSourceFeedsSimulation = defineLink({
+  apiName: "ingestSourceFeedsSimulation",
   one: {
     object: objIngestSource,
     metadata: {
-      apiName: "ingestedPersonas",
-      displayName: "ingestedPersonas",
-      pluralDisplayName: "ingestedPersonas",
+      apiName: "fedSteps",
+      displayName: "fedSteps",
+      pluralDisplayName: "fedSteps",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSimulationStep,
+    metadata: {
+      apiName: "ingestSources",
+      displayName: "ingestSources",
+      pluralDisplayName: "ingestSources",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "hakoniwaForwardSimulationToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "hakoniwaForwardSimulationGovernedRecords",
+      displayName: "hakoniwaForwardSimulationGovernedRecords",
+      pluralDisplayName: "hakoniwaForwardSimulationGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objLatentPersona,
     metadata: {
-      apiName: "ingestingSource",
-      displayName: "ingestingSource",
-      pluralDisplayName: "ingestingSource",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkDistributionFedToMitooshi = defineLink({
-  apiName: "distributionFedToMitooshi",
+export const linkToCanonicalParent = defineLink({
+  apiName: "hakoniwaForwardSimulationToCanonicalParent",
   one: {
-    object: objFutureDistribution,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "fedDistributions",
-      displayName: "fedDistributions",
-      pluralDisplayName: "fedDistributions",
+      apiName: "hakoniwaForwardSimulationDomainItems",
+      displayName: "hakoniwaForwardSimulationDomainItems",
+      pluralDisplayName: "hakoniwaForwardSimulationDomainItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objMitooshiFeed,
+    object: objLatentPersona,
     metadata: {
-      apiName: "receivingFeed",
-      displayName: "receivingFeed",
-      pluralDisplayName: "receivingFeed",
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionSeedLatentPersona = defineCreateObjectAction({
   objectType: objLatentPersona,
   apiName: "seed-latent-persona",
   displayName: "Seed Latent Persona",
-  description: "Creates a new fictional latent persona within the contained miniature world using a deterministic seed.",
+  description: "Registers a new fictional latent persona into the hakoniwa simulation world using a deterministic seed. No PII is accepted or stored.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    personaLabel: reqStr(),
-    latentTraitVector: reqStr(),
-    resilienceScore: reqDbl(),
+    personaSeed: reqInt(),
+    latentDisposition: reqStr(),
+    isSynthetic: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -362,13 +464,13 @@ export const actionAdvanceSimulationStep = defineCreateObjectAction({
   objectType: objSimulationStep,
   apiName: "advance-simulation-step",
   displayName: "Advance Simulation Step",
-  description: "Executes one discrete forward-simulation step, transitioning persona states and computing entropy delta.",
+  description: "Computes the next discrete time-step in the forward-simulation run, advancing all active personas and recording entropy delta.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     stepIndex: reqInt(),
-    seedValue: reqInt(),
     entropyDelta: reqDbl(),
+    isTerminal: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -381,13 +483,13 @@ export const actionEmitFutureDistribution = defineCreateObjectAction({
   objectType: objFutureDistribution,
   apiName: "emit-future-distribution",
   displayName: "Emit Future Distribution",
-  description: "Generates a distribution over possible futures from the current simulation state; never asserts a point prediction.",
+  description: "Produces a probability distribution over possible futures from the current simulation state. Never emits a point prediction.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    distributionLabel: reqStr(),
-    entropyValue: reqDbl(),
+    distributionEntropy: reqDbl(),
     peakProbability: reqDbl(),
+    isEgressPermitted: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -400,32 +502,13 @@ export const actionRouteToResilience = defineCreateObjectAction({
   objectType: objResilienceSignal,
   apiName: "route-to-resilience",
   displayName: "Route to Resilience",
-  description: "Routes a future distribution to the resilience and preparedness pipeline, producing a resilience signal.",
+  description: "Routes an emitted future distribution to the resilience and preparedness pipeline, generating a signal for mitigation planning.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    signalLabel: reqStr(),
-    preparednessLevel: reqInt(),
-    confidenceBand: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRegisterIngestSource = defineCreateObjectAction({
-  objectType: objIngestSource,
-  apiName: "register-ingest-source",
-  displayName: "Register Ingest Source",
-  description: "Registers a new data source for ingestion into the miniature world, verifying leak-free status.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    sourceLabel: reqStr(),
-    sourceUri: reqStr(),
-    recordCount: reqInt(),
+    signalSeverity: reqStr(),
+    preparednessScore: reqDbl(),
+    requiresEscalation: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -438,13 +521,32 @@ export const actionConnectMitooshiFeed = defineCreateObjectAction({
   objectType: objMitooshiFeed,
   apiName: "connect-mitooshi-feed",
   displayName: "Connect Mitooshi Feed",
-  description: "Establishes a connection between a future distribution and the mitooshi proper-scoring loop.",
+  description: "Establishes a connection to a mitooshi feed for proper-scoring loop integration, verifying leak-free status.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    feedLabel: reqStr(),
-    scoringMode: reqStr(),
-    feedVersion: reqInt(),
+    feedUri: reqStr(),
+    scoringWindowDays: reqInt(),
+    isLeakFree: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRegisterIngestSource = defineCreateObjectAction({
+  objectType: objIngestSource,
+  apiName: "register-ingest-source",
+  displayName: "Register Ingest Source",
+  description: "Registers a new data source (seed scenario, external feed, or synthetic) for ingestion into the simulation world.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    sourceType: reqStr(),
+    ingestDepth: reqInt(),
+    isActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

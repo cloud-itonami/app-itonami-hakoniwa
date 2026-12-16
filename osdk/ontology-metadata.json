@@ -2,7 +2,7 @@
   "actionTypes": {
     "advance-simulation-step": {
       "apiName": "advance-simulation-step",
-      "description": "Executes one discrete forward-simulation step, transitioning persona states and computing entropy delta.",
+      "description": "Computes the next discrete time-step in the forward-simulation run, advancing all active personas and recording entropy delta.",
       "displayName": "Advance Simulation Step",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -124,16 +133,25 @@
           },
           "description": "",
           "displayName": "IsTerminal",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "seedValue": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SeedValue",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "stepIndex": {
@@ -169,7 +187,7 @@
     },
     "connect-mitooshi-feed": {
       "apiName": "connect-mitooshi-feed",
-      "description": "Establishes a connection between a future distribution and the mitooshi proper-scoring loop.",
+      "description": "Establishes a connection to a mitooshi feed for proper-scoring loop integration, verifying leak-free status.",
       "displayName": "Connect Mitooshi Feed",
       "operations": [
         {
@@ -178,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -232,339 +259,14 @@
             }
           }
         },
-        "feedLabel": {
+        "feedUri": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "FeedLabel",
+          "displayName": "FeedUri",
           "required": true,
           "typeClasses": []
-        },
-        "feedVersion": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "FeedVersion",
-          "required": true,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isConnected": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsConnected",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastReceivedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastReceivedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "scoringMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ScoringMode",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.connect-mitooshi-feed",
-      "status": "ACTIVE"
-    },
-    "emit-future-distribution": {
-      "apiName": "emit-future-distribution",
-      "description": "Generates a distribution over possible futures from the current simulation state; never asserts a point prediction.",
-      "displayName": "Emit Future Distribution",
-      "operations": [
-        {
-          "objectTypeApiName": "FutureDistribution",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "distributionLabel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DistributionLabel",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "entropyValue": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "EntropyValue",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "generatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "GeneratedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isRoutedToResilience": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsRoutedToResilience",
-          "required": false,
-          "typeClasses": []
-        },
-        "peakProbability": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "PeakProbability",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.emit-future-distribution",
-      "status": "ACTIVE"
-    },
-    "register-ingest-source": {
-      "apiName": "register-ingest-source",
-      "description": "Registers a new data source for ingestion into the miniature world, verifying leak-free status.",
-      "displayName": "Register Ingest Source",
-      "operations": [
-        {
-          "objectTypeApiName": "IngestSource",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
         },
         "governanceStatus": {
           "dataType": {
@@ -607,7 +309,7 @@
           },
           "description": "",
           "displayName": "IsLeakFree",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "lastSyncedAt": {
@@ -619,30 +321,30 @@
           "required": false,
           "typeClasses": []
         },
-        "recordCount": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "scoringWindowDays": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "RecordCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "sourceLabel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SourceLabel",
-          "required": true,
-          "typeClasses": []
-        },
-        "sourceUri": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SourceUri",
+          "displayName": "ScoringWindowDays",
           "required": true,
           "typeClasses": []
         },
@@ -665,27 +367,27 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.register-ingest-source",
+      "rid": "ri.action.connect-mitooshi-feed",
       "status": "ACTIVE"
     },
-    "route-to-resilience": {
-      "apiName": "route-to-resilience",
-      "description": "Routes a future distribution to the resilience and preparedness pipeline, producing a resilience signal.",
-      "displayName": "Route to Resilience",
+    "emit-future-distribution": {
+      "apiName": "emit-future-distribution",
+      "description": "Produces a probability distribution over possible futures from the current simulation state. Never emits a point prediction.",
+      "displayName": "Emit Future Distribution",
       "operations": [
         {
-          "objectTypeApiName": "ResilienceSignal",
+          "objectTypeApiName": "FutureDistribution",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "confidenceBand": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ConfidenceBand",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -694,6 +396,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "distributionEntropy": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DistributionEntropy",
           "required": true,
           "typeClasses": []
         },
@@ -786,30 +497,409 @@
             }
           }
         },
+        "isEgressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsEgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "peakProbability": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "PeakProbability",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.emit-future-distribution",
+      "status": "ACTIVE"
+    },
+    "register-ingest-source": {
+      "apiName": "register-ingest-source",
+      "description": "Registers a new data source (seed scenario, external feed, or synthetic) for ingestion into the simulation world.",
+      "displayName": "Register Ingest Source",
+      "operations": [
+        {
+          "objectTypeApiName": "IngestSource",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ingestDepth": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "IngestDepth",
+          "required": true,
+          "typeClasses": []
+        },
         "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "preparednessLevel": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "PreparednessLevel",
           "required": true,
           "typeClasses": []
         },
-        "signalLabel": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SignalLabel",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceType",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.register-ingest-source",
+      "status": "ACTIVE"
+    },
+    "route-to-resilience": {
+      "apiName": "route-to-resilience",
+      "description": "Routes an emitted future distribution to the resilience and preparedness pipeline, generating a signal for mitigation planning.",
+      "displayName": "Route to Resilience",
+      "operations": [
+        {
+          "objectTypeApiName": "ResilienceSignal",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "preparednessScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "PreparednessScore",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "requiresEscalation": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "RequiresEscalation",
+          "required": true,
+          "typeClasses": []
+        },
+        "routedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RoutedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "signalSeverity": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SignalSeverity",
           "required": true,
           "typeClasses": []
         },
@@ -837,7 +927,7 @@
     },
     "seed-latent-persona": {
       "apiName": "seed-latent-persona",
-      "description": "Creates a new fictional latent persona within the contained miniature world using a deterministic seed.",
+      "description": "Registers a new fictional latent persona into the hakoniwa simulation world using a deterministic seed. No PII is accepted or stored.",
       "displayName": "Seed Latent Persona",
       "operations": [
         {
@@ -846,6 +936,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -941,42 +1040,51 @@
           },
           "description": "",
           "displayName": "IsSynthetic",
+          "required": true,
+          "typeClasses": []
+        },
+        "latentDisposition": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LatentDisposition",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "latentTraitVector": {
+        "personaSeed": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "LatentTraitVector",
+          "displayName": "PersonaSeed",
           "required": true,
           "typeClasses": []
         },
-        "personaLabel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PersonaLabel",
-          "required": true,
-          "typeClasses": []
-        },
-        "resilienceScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ResilienceScore",
-          "required": true,
-          "typeClasses": []
-        },
-        "seedEpoch": {
+        "registeredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "SeedEpoch",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -1005,117 +1113,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-hakoniwa under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "FutureDistribution": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1124,11 +1224,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "producingStep",
+          "apiName": "originatingStep",
           "cardinality": "ONE",
-          "displayName": "producingStep",
+          "displayName": "originatingStep",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SimulationStep.step-produces-distribution.FutureDistribution",
+          "linkTypeRid": "ri.SimulationStep.step-emits-distribution.FutureDistribution",
           "objectTypeApiName": "SimulationStep",
           "status": "ACTIVE"
         },
@@ -1136,15 +1236,16 @@
           "apiName": "routedSignals",
           "cardinality": "MANY",
           "displayName": "routedSignals",
-          "linkTypeRid": "ri.FutureDistribution.distribution-routed-to-signal.ResilienceSignal",
+          "linkTypeRid": "ri.FutureDistribution.distribution-routed-to-resilience.ResilienceSignal",
           "objectTypeApiName": "ResilienceSignal",
           "status": "ACTIVE"
         },
         {
-          "apiName": "fedDistributions",
-          "cardinality": "MANY",
-          "displayName": "fedDistributions",
-          "linkTypeRid": "ri.FutureDistribution.distribution-fed-to-mitooshi.MitooshiFeed",
+          "apiName": "scoringFeed",
+          "cardinality": "ONE",
+          "displayName": "scoringFeed",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.MitooshiFeed.mitooshi-feed-scores-distribution.FutureDistribution",
           "objectTypeApiName": "MitooshiFeed",
           "status": "ACTIVE"
         }
@@ -1153,7 +1254,7 @@
         "aliases": [],
         "apiName": "FutureDistribution",
         "datasources": [],
-        "description": "A distribution over possible futures produced by the simulation; never asserts a single point prediction.",
+        "description": "A probability distribution over possible future states, never a point prediction; embodies the 非終末論 (non-eschatological) principle.",
         "displayName": "Future Distribution",
         "icon": {
           "color": "#2D72D2",
@@ -1163,6 +1264,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FutureDistribution.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1175,12 +1288,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "distributionLabel": {
+          "distributionEntropy": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "DistributionLabel",
-            "rid": "ri.FutureDistribution.distributionLabel",
+            "displayName": "DistributionEntropy",
+            "rid": "ri.FutureDistribution.distributionEntropy",
             "status": {
               "type": "active"
             },
@@ -1199,24 +1312,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityId": {
+          "emittedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "EntityId",
-            "rid": "ri.FutureDistribution.entityId",
+            "displayName": "EmittedAt",
+            "rid": "ri.FutureDistribution.emittedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entropyValue": {
+          "entityId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "EntropyValue",
-            "rid": "ri.FutureDistribution.entropyValue",
+            "displayName": "EntityId",
+            "rid": "ri.FutureDistribution.entityId",
             "status": {
               "type": "active"
             },
@@ -1235,18 +1348,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "GeneratedAt",
-            "rid": "ri.FutureDistribution.generatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1259,12 +1360,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRoutedToResilience": {
+          "isEgressPermitted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsRoutedToResilience",
-            "rid": "ri.FutureDistribution.isRoutedToResilience",
+            "displayName": "IsEgressPermitted",
+            "rid": "ri.FutureDistribution.isEgressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FutureDistribution.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1277,6 +1390,18 @@
             },
             "displayName": "PeakProbability",
             "rid": "ri.FutureDistribution.peakProbability",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FutureDistribution.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1317,7 +1442,7 @@
     "IngestSource": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1326,11 +1451,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "ingestedPersonas",
+          "apiName": "fedSteps",
           "cardinality": "MANY",
-          "displayName": "ingestedPersonas",
-          "linkTypeRid": "ri.IngestSource.source-feeds-persona.LatentPersona",
-          "objectTypeApiName": "LatentPersona",
+          "displayName": "fedSteps",
+          "linkTypeRid": "ri.IngestSource.ingest-source-feeds-simulation.SimulationStep",
+          "objectTypeApiName": "SimulationStep",
           "status": "ACTIVE"
         }
       ],
@@ -1338,7 +1463,7 @@
         "aliases": [],
         "apiName": "IngestSource",
         "datasources": [],
-        "description": "A data source registered for ingestion into the miniature world, such as Wikidata entity fixtures.",
+        "description": "A registered data source for the hakoniwa simulation world, including seed scenarios and external observation feeds.",
         "displayName": "Ingest Source",
         "icon": {
           "color": "#2D72D2",
@@ -1348,6 +1473,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IngestSource.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1408,60 +1545,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isLeakFree": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsLeakFree",
-            "rid": "ri.IngestSource.isLeakFree",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastSyncedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastSyncedAt",
-            "rid": "ri.IngestSource.lastSyncedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "recordCount": {
+          "ingestDepth": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "RecordCount",
-            "rid": "ri.IngestSource.recordCount",
+            "displayName": "IngestDepth",
+            "rid": "ri.IngestSource.ingestDepth",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceLabel": {
+          "isActive": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "SourceLabel",
-            "rid": "ri.IngestSource.sourceLabel",
+            "displayName": "IsActive",
+            "rid": "ri.IngestSource.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceUri": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceUri",
-            "rid": "ri.IngestSource.sourceUri",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IngestSource.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.IngestSource.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IngestSource.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceType",
+            "rid": "ri.IngestSource.sourceType",
             "status": {
               "type": "active"
             },
@@ -1502,7 +1651,7 @@
     "LatentPersona": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1511,20 +1660,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "participatingSteps",
+          "apiName": "simulatedSteps",
           "cardinality": "MANY",
-          "displayName": "participatingSteps",
-          "linkTypeRid": "ri.LatentPersona.persona-participates-in-step.SimulationStep",
+          "displayName": "simulatedSteps",
+          "linkTypeRid": "ri.LatentPersona.persona-simulated-in-step.SimulationStep",
           "objectTypeApiName": "SimulationStep",
           "status": "ACTIVE"
         },
         {
-          "apiName": "ingestingSource",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "ingestingSource",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.IngestSource.source-feeds-persona.LatentPersona",
-          "objectTypeApiName": "IngestSource",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hakoniwa-forward-simulation-to-repository-anchor.LatentPersona",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hakoniwa-forward-simulation-to-canonical-parent.LatentPersona",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1532,8 +1690,8 @@
         "aliases": [],
         "apiName": "LatentPersona",
         "datasources": [],
-        "description": "A fictional persona used exclusively for forward-simulation; carries no PII and exists only within the contained box.",
-        "displayName": "Fictional Latent Persona",
+        "description": "A fictional synthetic persona used exclusively for forward-simulation; contains no PII and exists solely within the hakoniwa sandbox.",
+        "displayName": "Latent Persona",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1542,6 +1700,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LatentPersona.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1614,48 +1784,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "latentTraitVector": {
+          "latentDisposition": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LatentTraitVector",
-            "rid": "ri.LatentPersona.latentTraitVector",
+            "displayName": "LatentDisposition",
+            "rid": "ri.LatentPersona.latentDisposition",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "personaLabel": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PersonaLabel",
-            "rid": "ri.LatentPersona.personaLabel",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LatentPersona.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "resilienceScore": {
+          "personaSeed": {
             "dataType": {
-              "type": "double"
+              "type": "integer"
             },
-            "displayName": "ResilienceScore",
-            "rid": "ri.LatentPersona.resilienceScore",
+            "displayName": "PersonaSeed",
+            "rid": "ri.LatentPersona.personaSeed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "seedEpoch": {
+          "registeredAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "SeedEpoch",
-            "rid": "ri.LatentPersona.seedEpoch",
+            "displayName": "RegisteredAt",
+            "rid": "ri.LatentPersona.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LatentPersona.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1696,7 +1878,7 @@
     "MitooshiFeed": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1705,11 +1887,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "receivingFeed",
-          "cardinality": "ONE",
-          "displayName": "receivingFeed",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FutureDistribution.distribution-fed-to-mitooshi.MitooshiFeed",
+          "apiName": "scoredDistributions",
+          "cardinality": "MANY",
+          "displayName": "scoredDistributions",
+          "linkTypeRid": "ri.MitooshiFeed.mitooshi-feed-scores-distribution.FutureDistribution",
           "objectTypeApiName": "FutureDistribution",
           "status": "ACTIVE"
         }
@@ -1718,7 +1899,7 @@
         "aliases": [],
         "apiName": "MitooshiFeed",
         "datasources": [],
-        "description": "A feed from the mitooshi observatory that consumes distributions produced by hakoniwa for proper-scoring loops.",
+        "description": "An ingest feed providing proper-scoring loop data from the mitooshi system, supplying ground-truth distributions for hakoniwa to score against.",
         "displayName": "Mitooshi Feed",
         "icon": {
           "color": "#2D72D2",
@@ -1728,6 +1909,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MitooshiFeed.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1776,24 +1969,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "feedLabel": {
+          "feedUri": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FeedLabel",
-            "rid": "ri.MitooshiFeed.feedLabel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "feedVersion": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "FeedVersion",
-            "rid": "ri.MitooshiFeed.feedVersion",
+            "displayName": "FeedUri",
+            "rid": "ri.MitooshiFeed.feedUri",
             "status": {
               "type": "active"
             },
@@ -1812,36 +1993,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isConnected": {
+          "isLeakFree": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsConnected",
-            "rid": "ri.MitooshiFeed.isConnected",
+            "displayName": "IsLeakFree",
+            "rid": "ri.MitooshiFeed.isLeakFree",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastReceivedAt": {
+          "lastSyncedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastReceivedAt",
-            "rid": "ri.MitooshiFeed.lastReceivedAt",
+            "displayName": "LastSyncedAt",
+            "rid": "ri.MitooshiFeed.lastSyncedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scoringMode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ScoringMode",
-            "rid": "ri.MitooshiFeed.scoringMode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MitooshiFeed.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MitooshiFeed.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scoringWindowDays": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ScoringWindowDays",
+            "rid": "ri.MitooshiFeed.scoringWindowDays",
             "status": {
               "type": "active"
             },
@@ -1882,7 +2087,7 @@
     "ResilienceSignal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1891,11 +2096,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "routingDistribution",
+          "apiName": "sourceDistribution",
           "cardinality": "ONE",
-          "displayName": "routingDistribution",
+          "displayName": "sourceDistribution",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FutureDistribution.distribution-routed-to-signal.ResilienceSignal",
+          "linkTypeRid": "ri.FutureDistribution.distribution-routed-to-resilience.ResilienceSignal",
           "objectTypeApiName": "FutureDistribution",
           "status": "ACTIVE"
         }
@@ -1904,7 +2109,7 @@
         "aliases": [],
         "apiName": "ResilienceSignal",
         "datasources": [],
-        "description": "A signal derived from future distributions and routed to preparedness decision-making; steering is unrepresentable by design.",
+        "description": "A preparedness signal derived from future distributions, routed to resilience and mitigation planning rather than persuasion or steering.",
         "displayName": "Resilience Signal",
         "icon": {
           "color": "#2D72D2",
@@ -1914,12 +2119,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "confidenceBand": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ConfidenceBand",
-            "rid": "ri.ResilienceSignal.confidenceBand",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ResilienceSignal.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1944,18 +2149,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ResilienceSignal.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "emittedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EmittedAt",
-            "rid": "ri.ResilienceSignal.emittedAt",
             "status": {
               "type": "active"
             },
@@ -1998,36 +2191,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.ResilienceSignal.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "preparednessLevel": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "PreparednessLevel",
-            "rid": "ri.ResilienceSignal.preparednessLevel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "signalLabel": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SignalLabel",
-            "rid": "ri.ResilienceSignal.signalLabel",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ResilienceSignal.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "preparednessScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "PreparednessScore",
+            "rid": "ri.ResilienceSignal.preparednessScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ResilienceSignal.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requiresEscalation": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "RequiresEscalation",
+            "rid": "ri.ResilienceSignal.requiresEscalation",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "routedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RoutedAt",
+            "rid": "ri.ResilienceSignal.routedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "signalSeverity": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SignalSeverity",
+            "rid": "ri.ResilienceSignal.signalSeverity",
             "status": {
               "type": "active"
             },
@@ -2068,7 +2297,7 @@
     "SimulationStep": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2081,16 +2310,25 @@
           "cardinality": "ONE",
           "displayName": "participatingPersonas",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.LatentPersona.persona-participates-in-step.SimulationStep",
+          "linkTypeRid": "ri.LatentPersona.persona-simulated-in-step.SimulationStep",
           "objectTypeApiName": "LatentPersona",
           "status": "ACTIVE"
         },
         {
-          "apiName": "producedDistributions",
+          "apiName": "emittedDistributions",
           "cardinality": "MANY",
-          "displayName": "producedDistributions",
-          "linkTypeRid": "ri.SimulationStep.step-produces-distribution.FutureDistribution",
+          "displayName": "emittedDistributions",
+          "linkTypeRid": "ri.SimulationStep.step-emits-distribution.FutureDistribution",
           "objectTypeApiName": "FutureDistribution",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "ingestSources",
+          "cardinality": "ONE",
+          "displayName": "ingestSources",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.IngestSource.ingest-source-feeds-simulation.SimulationStep",
+          "objectTypeApiName": "IngestSource",
           "status": "ACTIVE"
         }
       ],
@@ -2098,7 +2336,7 @@
         "aliases": [],
         "apiName": "SimulationStep",
         "datasources": [],
-        "description": "A single discrete forward-simulation step within the miniature world, producing state transitions and distribution snapshots.",
+        "description": "A single discrete time-step in the forward-simulation run, capturing state transitions across all active personas.",
         "displayName": "Simulation Step",
         "icon": {
           "color": "#2D72D2",
@@ -2108,6 +2346,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SimulationStep.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2204,12 +2454,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "seedValue": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "SeedValue",
-            "rid": "ri.SimulationStep.seedValue",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SimulationStep.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SimulationStep.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2258,54 +2520,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hakoniwaForwardSimulationGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "hakoniwaForwardSimulationGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hakoniwa-forward-simulation-to-repository-anchor.LatentPersona",
+          "objectTypeApiName": "LatentPersona",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hakoniwaForwardSimulationDomainItems",
+          "cardinality": "MANY",
+          "displayName": "hakoniwaForwardSimulationDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hakoniwa-forward-simulation-to-canonical-parent.LatentPersona",
+          "objectTypeApiName": "LatentPersona",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiHakoniwa",
-    "description": "Ontology for a contained miniature world of fictional latent personas that runs forward in discrete steps and reads out distributions over possible futures routed to resilience and preparedness.",
+    "description": "A contained miniature world (箱庭) of fictional latent personas simulated forward in discrete steps, producing distributions over possible futures routed to resilience and preparedness.",
     "displayName": "Hakoniwa Forward-Simulation Observatory",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hakoniwa-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

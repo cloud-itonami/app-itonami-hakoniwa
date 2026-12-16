@@ -17,24 +17,32 @@ import type {
 
 export namespace MitooshiFeed {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'feedLabel'
-    | 'feedVersion'
+    | 'feedUri'
     | 'governanceStatus'
-    | 'isConnected'
-    | 'lastReceivedAt'
-    | 'scoringMode'
+    | 'isLeakFree'
+    | 'lastSyncedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'scoringWindowDays'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly receivingFeed: $SingleLinkAccessor<FutureDistribution>;
+    readonly scoredDistributions: FutureDistribution.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,15 +70,9 @@ export namespace MitooshiFeed {
     /**
      *   property status: active
      *
-     *   display name: 'FeedLabel'
+     *   display name: 'FeedUri'
      */
-    readonly feedLabel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FeedVersion'
-     */
-    readonly feedVersion: $PropType['integer'] | undefined;
+    readonly feedUri: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +82,33 @@ export namespace MitooshiFeed {
     /**
      *   property status: active
      *
-     *   display name: 'IsConnected'
+     *   display name: 'IsLeakFree'
      */
-    readonly isConnected: $PropType['boolean'] | undefined;
+    readonly isLeakFree: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastReceivedAt'
+     *   display name: 'LastSyncedAt'
      */
-    readonly lastReceivedAt: $PropType['timestamp'] | undefined;
+    readonly lastSyncedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScoringMode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly scoringMode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ScoringWindowDays'
+     */
+    readonly scoringWindowDays: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface MitooshiFeed extends $ObjectTypeDefinition {
     strictProps: MitooshiFeed.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MitooshiFeed';
-    description: 'A feed from the mitooshi observatory that consumes distributions produced by hakoniwa for proper-scoring loops.';
+    description: 'An ingest feed providing proper-scoring loop data from the mitooshi system, supplying ground-truth distributions for hakoniwa to score against.';
     displayName: 'Mitooshi Feed';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,24 @@ export interface MitooshiFeed extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      receivingFeed: $ObjectMetadata.Link<FutureDistribution, false>;
+      scoredDistributions: $ObjectMetadata.Link<FutureDistribution, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,15 +205,9 @@ export interface MitooshiFeed extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FeedLabel'
+       *   display name: 'FeedUri'
        */
-      feedLabel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FeedVersion'
-       */
-      feedVersion: $PropertyDef<'integer', 'nullable', 'single'>;
+      feedUri: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +217,33 @@ export interface MitooshiFeed extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsConnected'
+       *   display name: 'IsLeakFree'
        */
-      isConnected: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isLeakFree: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastReceivedAt'
+       *   display name: 'LastSyncedAt'
        */
-      lastReceivedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScoringMode'
+       *   display name: 'OntologyVerificationState'
        */
-      scoringMode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ScoringWindowDays'
+       */
+      scoringWindowDays: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
